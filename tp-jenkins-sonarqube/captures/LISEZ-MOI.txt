@@ -1,0 +1,17 @@
+Deposer ici vos captures d'ecran (noms suggeres) :
+
+01_clone_structure.png        -> dossiers car, client, gateway, server_eureka, deploy
+02_jenkins_dashboard.png      -> Dashboard Jenkins
+03_jenkins_tools.png          -> Manage Jenkins > Tools (JDK, Maven "maven", SonarQube Scanner)
+04_sonarqube_docker_ps.png    -> docker ps : sonarqube + sonarqube-db
+05_sonarqube_projets.png      -> projets car et client dans SonarQube (avec tokens generes)
+06_jenkins_sonar_servers.png  -> Manage Jenkins > System > SonarQube servers (2 entrees)
+07_ngrok_tunnel.png           -> tunnel ngrok (masquer l'authtoken)
+08_webhook_github.png         -> Settings > Webhooks
+09_job_pipeline.png           -> configuration du job (GitHub project, trigger, script)
+10_build_stageview.png        -> Stage View du build manuel
+11_console_output.png         -> Console Output : sonar:sonar, docker compose up
+12_sonarqube_dashboards.png   -> dashboards car et client avec "Last analysis"
+13_docker_ps_deploiement.png  -> docker ps apres le deploiement
+14_recent_deliveries.png      -> Recent Deliveries : push avec statut 200
+15_build_automatique.png      -> build "Started by GitHub push"

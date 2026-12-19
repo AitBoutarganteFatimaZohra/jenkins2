@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A5C48"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="470" fill="#F6F1E9"/>
+
+  <g stroke="#7A5C48" stroke-width="2" fill="#FFFFFF">
+    <rect x="40"  y="30" width="190" height="64" rx="12"/>
+    <rect x="290" y="30" width="190" height="64" rx="12"/>
+    <rect x="540" y="30" width="190" height="64" rx="12"/>
+    <rect x="790" y="30" width="170" height="64" rx="12" fill="#F3DFD3" stroke="#C2603A"/>
+  </g>
+  <g fill="#3B2F28" font-size="17" font-weight="600" text-anchor="middle">
+    <text x="135" y="68">Développeur</text>
+    <text x="385" y="68">GitHub</text>
+    <text x="635" y="68">ngrok</text>
+    <text x="875" y="68">Jenkins :8080</text>
+  </g>
+  <g stroke="#7A5C48" stroke-width="2" marker-end="url(#a)">
+    <line x1="230" y1="62" x2="288" y2="62"/>
+    <line x1="480" y1="62" x2="538" y2="62"/>
+    <line x1="730" y1="62" x2="788" y2="62"/>
+  </g>
+  <g fill="#7A5C48" font-size="13" text-anchor="middle">
+    <text x="259" y="53">push</text>
+    <text x="509" y="53">webhook</text>
+    <text x="759" y="53">tunnel</text>
+  </g>
+
+  <line x1="875" y1="94" x2="875" y2="140" stroke="#C2603A" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="20" y="145" width="960" height="305" rx="16" fill="none" stroke="#C2603A" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="40" y="172" font-size="15" font-weight="600" fill="#C2603A">Pipeline Jenkins</text>
+
+  <!-- étape 1 -->
+  <g stroke="#7A5C48" stroke-width="2" fill="#FFFFFF">
+    <rect x="40" y="215" width="140" height="80" rx="12"/>
+  </g>
+  <text x="110" y="250" font-size="16" font-weight="600" fill="#3B2F28" text-anchor="middle">Cloner</text>
+  <text x="110" y="272" font-size="12.5" fill="#7A5C48" text-anchor="middle">le dépôt (main)</text>
+
+  <!-- étape 2 : parallèle -->
+  <rect x="235" y="190" width="330" height="160" rx="14" fill="#FBF8F2" stroke="#7A5C48" stroke-width="2"/>
+  <text x="400" y="212" font-size="13" font-weight="600" fill="#C2603A" text-anchor="middle">Build en parallèle</text>
+  <g stroke="#7A5C48" stroke-width="2" fill="#FFFFFF">
+    <rect x="250" y="224" width="145" height="52" rx="8"/>
+    <rect x="405" y="224" width="145" height="52" rx="8"/>
+    <rect x="250" y="286" width="145" height="52" rx="8"/>
+    <rect x="405" y="286" width="145" height="52" rx="8"/>
+  </g>
+  <g fill="#3B2F28" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="322" y="246">Car</text>
+    <text x="477" y="246">Client</text>
+    <text x="322" y="308">Gateway</text>
+    <text x="477" y="308">Eureka</text>
+  </g>
+  <g fill="#7A5C48" font-size="12" text-anchor="middle">
+    <text x="322" y="264">Maven + Sonar</text>
+    <text x="477" y="264">Maven + Sonar</text>
+    <text x="322" y="326">Maven</text>
+    <text x="477" y="326">Maven</text>
+  </g>
+
+  <!-- SonarQube -->
+  <rect x="235" y="372" width="330" height="56" rx="12" fill="#F3DFD3" stroke="#C2603A" stroke-width="2"/>
+  <text x="400" y="397" font-size="15" font-weight="600" fill="#3B2F28" text-anchor="middle">SonarQube :9999</text>
+  <text x="400" y="416" font-size="12.5" fill="#7A5C48" text-anchor="middle">analyses car et client (bugs, vulnérabilités, code smells)</text>
+
+  <!-- étape 3 -->
+  <g stroke="#7A5C48" stroke-width="2" fill="#FFFFFF">
+    <rect x="615" y="215" width="150" height="80" rx="12"/>
+  </g>
+  <text x="690" y="248" font-size="16" font-weight="600" fill="#3B2F28" text-anchor="middle">Docker Compose</text>
+  <text x="690" y="270" font-size="12.5" fill="#7A5C48" text-anchor="middle">up -d --build (deploy/)</text>
+
+  <!-- conteneurs -->
+  <rect x="810" y="190" width="150" height="240" rx="12" fill="#FFFFFF" stroke="#3F7D5B" stroke-width="2"/>
+  <text x="885" y="214" font-size="15" font-weight="600" fill="#3F7D5B" text-anchor="middle">Conteneurs</text>
+  <g fill="#7A5C48" font-size="12.5" text-anchor="middle">
+    <text x="885" y="244">mysql</text>
+    <text x="885" y="268">consul</text>
+    <text x="885" y="292">eureka-server :8761</text>
+    <text x="885" y="316">gateway :8888</text>
+    <text x="885" y="340">client :8088</text>
+    <text x="885" y="364">voiture :8089</text>
+    <text x="885" y="388">phpMyAdmin :8081</text>
+  </g>
+
+  <g stroke="#7A5C48" stroke-width="2" marker-end="url(#a)" fill="none">
+    <line x1="180" y1="255" x2="233" y2="255"/>
+    <line x1="565" y1="255" x2="613" y2="255"/>
+    <line x1="765" y1="255" x2="808" y2="255"/>
+  </g>
+  <line x1="400" y1="350" x2="400" y2="370" stroke="#C2603A" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+</svg>

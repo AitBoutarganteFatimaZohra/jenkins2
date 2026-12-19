@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  # Service MySQL
+  mysql:
+    image: mysql:latest
+    container_name: mysql-container1
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE_CLIENT}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    networks:
+      - microservices-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Service Consul
+  consul:
+    image: consul:1.15.4
+    container_name: consul-container
+    ports:
+      - "${CONSUL_PORT:-8500}:8500"
+    networks:
+      - microservices-network
+
+  # Service Eureka
+  eureka-server:
+    build:
+      context: ../server_eureka
+    container_name: eureka-server
+    ports:
+      - "${EUREKA_PORT:-8761}:8761"
+    networks:
+      - microservices-network
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_INSTANCE_HOSTNAME: eureka-server
+      EUREKA_CLIENT_REGISTER_WITH_EUREKA: 'false'
+      EUREKA_CLIENT_FETCH_REGISTRY: 'false'
+
+  # Service Gateway
+  gateway-service:
+    build:
+      context: ../gateway
+    ports:
+      - "${GATEWAY_PORT:-8888}:8888"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      consul:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    networks:
+      - microservices-network
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
+      SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
+
+  # Service Client
+  client-service:
+    build:
+      context: ../client
+    ports:
+      - "${CLIENT_PORT:-8088}:8088"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      consul:
+        condition: service_started
+      gateway-service:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    networks:
+      - microservices-network
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
+      SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
+      SERVER_PORT: ${CLIENT_PORT:-8088}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_CLIENT}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+
+  # Service Voiture
+  voiture-service:
+    build:
+      context: ../car
+    ports:
+      - "${CAR_PORT:-8089}:8089"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      consul:
+        condition: service_started
+      gateway-service:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    networks:
+      - microservices-network
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CLOUD_CONSUL_HOST: ${CONSUL_HOST:-consul}
+      SPRING_CLOUD_CONSUL_PORT: ${CONSUL_PORT:-8500}
+      SERVER_PORT: ${CAR_PORT:-8089}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_CAR}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+
+  # Service phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin-container
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "${PHPMYADMIN_PORT:-8081}:80"
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    driver: bridge
